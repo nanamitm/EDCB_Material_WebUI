@@ -2068,12 +2068,15 @@ const datacastMixin = (Base = class {}) => class extends Base{
     this.#mHeader=null;
     const ctrl=this.#ctrl=new AbortController();
     const current=()=>this.#ctrl===ctrl && !ctrl.signal.aborted;
-    const finish=text=>{
+    const finish=(text,received=false)=>{
       if (!current()) return;
       if(this.#params.has('psidata'))this.#dataStream.error(text);
       if(this.#params.has('jikkyo')&&!this.#shiftable)this.#jkStream.error(text);
       this.#ctrl=null;
       this.#postToken=null;
+      // 再接続は失敗(データなし)が3回続いたら諦める。データを受信できていれば数え直す
+      // (長時間の視聴中に正常な切断が3回あるだけで再接続しなくなるのを避ける)
+      if (received) this.#reconnectCount=0;
       if (++this.#reconnectCount<=2) {
         const version=this.#mediaVersion;
         this.#reopen=setTimeout(()=>{
@@ -2091,7 +2094,7 @@ const datacastMixin = (Base = class {}) => class extends Base{
       this.#postToken=response.headers?.get("X-EDCB-Jikkyo-Post-Token")||null;
       return this.#progressPsiDataChatMixedStream(response.body.getReader(),current);
     }).then(readCount=>{
-      finish("Done: "+readCount+" bytes");
+      finish("Done: "+readCount+" bytes",readCount>0);
     }).catch(e=>{
       finish(""+e);
     });

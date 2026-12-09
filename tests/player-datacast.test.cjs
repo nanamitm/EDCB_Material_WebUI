@@ -161,6 +161,19 @@ test('mixed-stream retries are bounded and clearing cancels a pending retry',asy
  }
 });
 
+test('mixed-stream retries restart counting after a stream delivered data',async()=>{
+ const s=setup(true);s.instance.toggleJikkyo(true);
+ const respond=(i,text)=>{let sent=!text;s.requests[i].resolve({ok:true,body:{getReader:()=>({read:()=>{
+  if(sent)return Promise.resolve({done:true});sent=true;return Promise.resolve({done:false,value:new TextEncoder().encode(text)});
+ }})}});};
+ // 正常に受信してから切れるストリームが何度続いても再接続し続ける
+ for(let i=0;i<5;i++){respond(i,'<!-- J=1 -->\n');await tick();await s.runTimers();assert.equal(s.requests.length,i+2);}
+ // 受信後に切れてからの再接続は、新規接続と同じく2回まで (データなしが続いたら諦める)
+ for(let i=5;i<7;i++){respond(i,'');await tick();await s.runTimers();}
+ assert.equal(s.requests.length,7);
+ await s.runTimers();assert.equal(s.requests.length,7);
+});
+
 test('late PSC errors and finally do not alter a newer data broadcast request',async()=>{
  const s=setup(),body=defer();s.instance.toggleDatacast(true);
  s.requests[0].resolve({ok:true,arrayBuffer:()=>body.promise});await tick();
