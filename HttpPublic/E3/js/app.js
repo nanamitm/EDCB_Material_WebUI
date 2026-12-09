@@ -4004,10 +4004,17 @@ document.addEventListener('alpine:init', () => {
       remoconInit() {
         this.$watch('isPortrait', value => this.moveRemocon(value));
         this.$nextTick(() => {
-          const s = document.createElement('script');
-          s.src = 'js/web_bml_play_ts.js';
-          s.id = 'webBml';
-          this.$refs.remocon.appendChild(s);
+          // web_bml.jsはライブラリのみ。初期化はweb_bml_e3.jsが行い、ts-loader.jsは#webBmlを読み込み直す
+          const lib = document.createElement('script');
+          lib.src = 'js/web_bml.js';
+          lib.onload = () => {
+            const s = document.createElement('script');
+            s.src = 'js/web_bml_e3.js';
+            s.id = 'webBml';
+            this.$refs.remocon.appendChild(s);
+          };
+          lib.onerror = () => console.error('web-bml: failed to load js/web_bml.js');
+          this.$refs.remocon.appendChild(lib);
           this.moveRemocon();
         });
       },
