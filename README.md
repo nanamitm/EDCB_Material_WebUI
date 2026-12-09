@@ -183,7 +183,7 @@ EDCBの基本的な操作に加え、リモート視聴などの機能を提供�
 *   [hls.js](https://github.com/video-dev/hls.js) - Apache License 2.0
 *   [aribb24.js](https://github.com/monyone/aribb24.js) - MIT License
 *   [danmaku.js](https://github.com/DIYgod/DPlayer) - MIT License
-*   [web-bml](https://github.com/otya128/web-bml) - MIT License
+*   [web-bml](https://github.com/otya128/web-bml) - MIT License（[xtne6f/web-bml](https://github.com/xtne6f/web-bml)に修正を加えた[nanamitm/web-bml edcb/xtne6f-fixes](https://github.com/nanamitm/web-bml/tree/edcb/xtne6f-fixes)からビルド）
 *   [TS-Live!](https://github.com/xtne6f/ts-live) - MIT License
 
 ## SpecialThanks

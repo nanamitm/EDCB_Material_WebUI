@@ -1,7 +1,10 @@
-The attached "web_bml_play_ts.js" ( https://github.com/xtne6f/web-bml ) can be
-built with the following command:
+The attached "web_bml.js" ( https://github.com/nanamitm/web-bml/tree/edcb/xtne6f-fixes ,
+xtne6f/web-bml 46f3892 with bug fixes) can be built with the following command:
 
-$ npm i && npm -w @chinachu/aribts run build && npm -w play-ts run build
+$ npm ci && npm run build && npm -w bundle run build
+
+"web_bml_e3.js" is the E3 initializer for "web_bml.js", based on
+play-ts/src/play_ts.ts of https://github.com/xtne6f/web-bml/tree/08a7dae .
 
 The attached "KosugiMaru-Bold.woff2", "KosugiMaru-Regular.woff2" and
 "Kosugi-Regular.woff2" were copied from
@@ -36,43 +39,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-/*!
- * ECMAScript 2nd Edition Interpreter
- * <https://github.com/otya128/es2>
- *
- * SPDX-FileCopyrightText: 2025 otya
- * SPDX-License-Identifier: MIT
- */
-
-/*!
- * The buffer module from node.js, for the browser.
- *
- * @author   Feross Aboukhadijeh <feross@feross.org> <http://feross.org>
- * @license  MIT
- */
-
-/*!
- * The buffer module from node.js, for the browser.
- *
- * @author   Feross Aboukhadijeh <https://feross.org>
- * @license  MIT
- */
+License comments extracted from the bundle:
 
 /*! crc32.js (C) 2014-present SheetJS -- http://sheetjs.com */
-
-/*! ieee754. BSD-3-Clause License. Feross Aboukhadijeh <https://feross.org/opensource> */
-
-/*! safe-buffer. MIT License. Feross Aboukhadijeh <https://feross.org/opensource> */
-
-/**
- * JS-Interpreter
- * @license
- * Copyright 2013 Google LLC
- * SPDX-License-Identifier: Apache-2.0
- */
-
-//!! Deliberately using an API that's deprecated in node.js because
-
-//!! Discussion: github.com/node-browser-compat/atob/pull/9
-
-//!! this file is for browsers and we expect them to cope with it.
