@@ -66,6 +66,21 @@ test('mixed commentary headers populate date/time and seconds',async()=>{
  s.instance.clear();
 });
 
+test('live comments are posted to the jkcnsl pipe of the current commentary stream',async()=>{
+ const s=setup(true);s.instance.toggleJikkyo(true);
+ const token='0123456789abcdef0123456789abcdef';
+ s.requests[0].resolve({ok:true,headers:{get:n=>n==='X-EDCB-Jikkyo-Post-Token'?token:null},
+  body:{getReader:()=>({read:()=>new Promise(()=>{})})}});await tick();
+ const post=()=>{s.ids.get('comm').value='hello';s.ids.get('commSend').onclick();
+  return new URLSearchParams(s.requests.filter(r=>r.url==='comment').at(-1).options.body);};
+ const first=post();
+ assert.equal(first.get('postToken'),token);
+ assert.equal(first.get('comm'),'hello');
+ // ストリームを閉じたら古いトークンは送らない
+ s.instance.clear();
+ assert.equal(post().has('postToken'),false);
+});
+
 test('normal and download log requests include native video duration',()=>{
  const s=setup();s.instance.toggleJikkyo(true);s.ids.get('kakolog').onclick();
  for(const r of s.requests)assert.equal(new URL(r.url,'http://localhost').searchParams.get('fsec'),'120');

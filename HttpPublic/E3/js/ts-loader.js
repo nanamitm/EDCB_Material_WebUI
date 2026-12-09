@@ -2033,6 +2033,8 @@ const datacastMixin = (Base = class {}) => class extends Base{
     const params = new URLSearchParams(this.#e.initSrc.search);
     params.set('ctok',this.#ctok);
     if (this.#elems.commInput.classList.contains("refuge")) params.set("refuge", 1);
+    // 投稿先は視聴中の実況ストリームのjkcnsl
+    if (this.#postToken) params.set('postToken', this.#postToken);
     params.set('comm', this.#elems.commInput.value);
 
     fetch(this.#api.comment,{
@@ -2051,11 +2053,13 @@ const datacastMixin = (Base = class {}) => class extends Base{
   #reopen;
   #ctrl;
   #reconnectCount = 0;
+  #postToken = null;
   #closeSubStream(){
     clearTimeout(this.#reopen);
     this.#reopen = null;
     this.#ctrl?.abort();
     this.#ctrl=null;
+    this.#postToken=null;
   }
   #openSubStream(retry = false){
     this.#closeSubStream();
@@ -2069,6 +2073,7 @@ const datacastMixin = (Base = class {}) => class extends Base{
       if(this.#params.has('psidata'))this.#dataStream.error(text);
       if(this.#params.has('jikkyo')&&!this.#shiftable)this.#jkStream.error(text);
       this.#ctrl=null;
+      this.#postToken=null;
       if (++this.#reconnectCount<=2) {
         const version=this.#mediaVersion;
         this.#reopen=setTimeout(()=>{
@@ -2082,6 +2087,8 @@ const datacastMixin = (Base = class {}) => class extends Base{
     }).then(response=>{
       if (!current()) return;
       if(!response.ok)throw new Error(response.status+" "+response.statusText);
+      // このストリームのjkcnslへの投稿に使う
+      this.#postToken=response.headers?.get("X-EDCB-Jikkyo-Post-Token")||null;
       return this.#progressPsiDataChatMixedStream(response.body.getReader(),current);
     }).then(readCount=>{
       finish("Done: "+readCount+" bytes");

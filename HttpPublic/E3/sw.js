@@ -1,4 +1,4 @@
-const CACHE_NAME = 'e3-pwa-cache-v20';
+const CACHE_NAME = 'e3-pwa-cache-v21';
 const ASSETS = [
   './',
   './index.html',
