@@ -13,7 +13,8 @@ TsThumb
 
 Datacast
 【DPlayer】danmaku.js https://github.com/DIYgod/DPlayer
-【web-bml】web_bml_play_ts.js https://github.com/xtne6f/web-bml
+【web-bml】web_bml.js https://github.com/nanamitm/web-bml/tree/edcb/xtne6f-fixes (xtne6f/web-bml 46f3892 + 修正)
+  web_bml_e3.js (E3用の初期化処理)
 */
 
 const tsliveMixin = (Base = class {}) => class extends Base{
