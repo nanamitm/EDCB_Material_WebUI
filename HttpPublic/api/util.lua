@@ -1076,6 +1076,13 @@ function ReadJikkyoChunk(f)
   return head..payload
 end
 
+--実況ストリームごとに割り当てたjkcnslの投稿用パイプ(ファイル)名
+function JkcnslPostName(pid,token)
+  if token and #token==32 and token:match('^[0-9a-f]+$') then
+    return 'jkcnsl_edcb_'..pid..'_'..token
+  end
+end
+
 --ビッグエンディアンの値を取得する
 function GetBeNumber(buf,pos,len)
   local n=0
